@@ -59,14 +59,14 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # Crypto & Hashing
-ed25519-dalek = { version = "2", features = ["rand_core"] }
+ed25519-dalek = "3"
 rand = "0.8"
 rcgen = "0.13"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 tokio-rustls = "0.26"
 blake3 = "1"
 sha2 = "0.10"
-spake2 = "0.4"
+spake2 = { version = "=0.5.0-pre.0", features = ["getrandom"] }
 lz4_flex = "0.11"
 
 # Storage
@@ -82,6 +82,6 @@ clap = { version = "4", features = ["derive"] }
 indicatif = "0.17"
 
 # Native GUI
-eframe = "0.31"
+eframe = "0.33.3"
 rfd = "0.15"
 
