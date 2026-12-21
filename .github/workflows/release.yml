@@ -34,6 +34,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - run: sdkmanager --package_file=apps/zest-android/sdk-packages.txt
       - shell: pwsh
         run: |
