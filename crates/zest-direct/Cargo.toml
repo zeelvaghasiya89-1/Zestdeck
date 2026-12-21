@@ -23,7 +23,7 @@ aes-gcm = "0.10"
 zest-crypto = { path = "../zest-crypto", default-features = false }
 
 lz4_flex.workspace = true
-getrandom = "0.2"
+getrandom = "0.4"
 
 
 serde.workspace = true
