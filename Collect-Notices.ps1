@@ -15,8 +15,8 @@ $list = foreach ($p in $packages) {
         $files += @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $p.manifest_path) 'fonts') -File -Filter '*.txt')
     }
     $supplement = switch -Regex ($id) {
-        '^accesskit(_consumer|_windows|_winit)? v0\.(17\.1|26\.0|24\.1|23\.1)$' { 'accesskit' }
-        '^(eframe|egui|egui_glow|egui-winit|ecolor|emath|epaint|epaint_default_fonts) v0\.31\.1$' { 'egui' }
+        '^accesskit(_consumer|_windows|_winit)? v0\.(21\.1|31\.0|29\.2)$' { 'accesskit' }
+        '^(eframe|egui|egui_glow|egui-winit|ecolor|emath|epaint|epaint_default_fonts) v0\.33\.3$' { 'egui' }
         '^profiling v1\.0\.18$' { 'profiling' }
         '^clipboard-win v5\.5\.0$' { 'clipboard' }
         '^yasna v0\.5\.2$' { 'yasna' }
