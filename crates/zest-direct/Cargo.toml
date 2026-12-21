@@ -17,7 +17,7 @@ libc = "0.2"
 ring = "0.17"
 blake3.workspace = true
 [dependencies]
-if-addrs = "0.13"
+if-addrs = "0.16"
 socket2 = "0.6"
 aes-gcm = "0.10"
 zest-crypto = { path = "../zest-crypto", default-features = false }
