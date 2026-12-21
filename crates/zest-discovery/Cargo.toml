@@ -17,4 +17,4 @@ zest-protocol.workspace = true
 if-addrs = "0.13"
 [target.'cfg(windows)'.dependencies]
 getrandom="0.2"
-windows={version="0.58", features=["Devices_WiFiDirect","Security_Credentials","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Foundation"]}
+windows={version="0.61", features=["Devices_WiFiDirect","Security_Credentials","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Foundation"]}
