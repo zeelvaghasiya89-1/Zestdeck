@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.5.0-beta.2
+
+- Update the desktop interface framework while retaining accessibility support.
+- Update pairing and identity dependencies to curve25519-dalek 5.1.0. The pairing library is pinned to spake2 0.5.0-pre.0.
+- Update CLI progress reporting to indicatif 0.18 and remove number_prefix.
+- Increment the Android version code to 8 so the release-signed beta.1 can update in place.
+
 ## 0.5.0 beta candidate
 
 - Pair by QR or four digits and share in either direction over the same connection.
