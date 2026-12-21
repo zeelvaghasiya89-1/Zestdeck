@@ -1,72 +1,101 @@
-# ZestDeck 0.5.0 beta candidate
+<p align="center">
+  <img src="artwork/app.png" alt="" width="88" height="88">
+</p>
 
-[Getting started](START-HERE.txt) · [Release notes](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Beta checklist](docs/BETA.md) · [Roadmap](ROADMAP.md)
+<h1 align="center">ZestDeck</h1>
 
-Free, open-source local file sharing for Windows and Android. No account, subscription or cloud relay. This preview is for non-sensitive files on trusted Wi-Fi. Direct v2 uses SPAKE2 and AES-128-GCM. Install matching versions on both devices. See the [upgrade and test report](docs/V2-UPGRADE.md). See [security](SECURITY.md).
+<p align="center"><strong>Share files between nearby Windows PCs and Android phones over local Wi-Fi.</strong><br>
+Pair once, then send in either direction. No account, subscription, or cloud relay required.</p>
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](NOTICE.md)
+<p align="center">
+  <a href="https://github.com/zeelvaghasiya89-1/Zestdeck/actions/workflows/ci.yml"><img alt="Build and test status" src="https://github.com/zeelvaghasiya89-1/Zestdeck/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="CHANGELOG.md"><img alt="Version 0.5.0 beta" src="https://img.shields.io/badge/v0.5.0-beta-65EBCE?labelColor=12243E"></a>
+  <a href="#license"><img alt="MIT or Apache 2.0" src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-65EBCE?labelColor=12243E"></a>
+</p>
 
-## Dashboard
+<p align="center">
+  <a href="https://zestdeck.tech">Website</a> ·
+  <a href="#build">Build from source</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-Both apps use **Share**, **Transfers** and **Speed**. On Windows, use the sidebar. On Android, use the bottom navigation.
+![ZestDeck on Windows showing the drop area, QR pairing and four-digit code](artwork/windows-share.png)
 
-On Android, tap **Choose files** to prepare a selection. Use **Scan QR** to read another screen or **Show my QR** to let another phone pair. To enter a four-digit code, select the other device from the list. After approval either device can send. Find received files with the folder icon. The menu also lets you share a file through another app.
+> [!IMPORTANT]
+> **Beta preview** — Use matching builds on both devices. For now, share only non-sensitive files on networks you trust. The QR code above is a sample. See [security](SECURITY.md) and [privacy](PRIVACY.md).
 
-On Windows, drop files and folders on Share, use Ctrl+O, or add a text note. The QR code and your four-digit code are shown alongside your selection. Click the QR to enlarge it or select Enter a code to pair with another computer. Escape returns to Share before pairing. Once paired, review the selection and click Send. Transfers shows history and Speed opens the connection settings.
+## Your first transfer
 
-### Sending folders from Windows
+1. **Connect** both devices to the same Wi-Fi network or phone hotspot. Open ZestDeck on each device and keep both apps in the foreground.
+2. **Pair** using one of the methods below. Confirm the request on the device displaying the code.
+3. **Send** files, text, or a link from either device. Review the incoming batch and choose **Accept** on the other device.
 
-Choose **Add folder** or drop a directory. Windows prepares a temporary ZIP in the background. Extract the received ZIP to restore subfolders and empty directories. Allow enough temporary disk space for the full folder. Links and junctions are rejected. You can send up to 512 individual items per batch, with each ZIP counting as one.
+| Devices | How to pair |
+| --- | --- |
+| Windows ↔ Android | Scan the PC’s QR code in the Android app, or enter four digits on either device. |
+| Windows ↔ Windows | Select the other PC and enter its four-digit code, including any leading zero. |
+| Android ↔ Android | Show a QR code on one phone and scan it on the other, or use four digits. |
 
-For Rust projects, **Source only** excludes build directories and common local data. Review the archive before sharing publicly. **Entire folder** may include private files and keys.
+Find received files in `Downloads/ZestDeck`. Android 8 and 9 use app-specific storage. **Cancel transfer** stops a batch and keeps matching devices paired. **Disconnect** ends the session.
 
-On Windows, **Cloud folder** copies a file to a synced folder you choose. Your chosen provider handles any remote sync. ZestDeck does not have a cloud backend.
+## What you can do
 
-The interface uses [Poppins](docs/Poppins-OFL.txt) under the SIL Open Font License.
+- **Move a folder.** Drop it into the Windows app. ZestDeck prepares a ZIP that preserves the folder structure. For Rust projects, **Source only** skips build output and common local data. Review the archive before sharing it.
+- **Work offline.** Once installed, the apps can exchange files on a local network without internet access. Direct v2 uses SPAKE2 for pairing and AES-128-GCM for encrypted transfers.
+- **Track real throughput.** Transfers show measured MB/s. Larger batches can use up to eight parallel streams. ZestDeck learns which settings work well for each device pair. The Speed screen shows estimated network limits before overhead.
 
-## Speed settings
-
-Open **Speed** to check the current Wi-Fi link and choose whether to keep the device awake while files move. The link figures in MB/s are theoretical limits before overhead. Actual transfer speed appears during sharing. Android reports its connection as a Wi-Fi client. For a phone hotspot, check the connected PC. Windows reads English netsh interface labels and falls back to Settings when details are unavailable.
-
-Keep-awake is off by default and resets on app restart. Windows blocks idle sleep during transfers while allowing the display to switch off. Android keeps the screen on while the app is visible during transfers. Both can increase battery use. Android also requests temporary Wi-Fi and CPU locks while transferring. Optional Wi-Fi Direct hosting and joining request Nearby devices permission on Android 13+ or location permission on older supported releases.
-
-## Connect and share
-
-Open the new build on both devices on the same trusted Wi-Fi or hotspot. Keep the apps in the foreground. Each connection supports batches in either direction, one at a time.
-
-* Android can scan a Windows or Android QR with the ZestDeck scanner. The image picker can also read a saved QR while the invitation is valid. Windows only displays the QR.
-* On either platform, select the device displaying the code and enter all four digits, including any leading zero. This is the main PC-to-PC flow. Code discovery requires local multicast DNS. QR carries the IPv4 endpoint directly.
-* Confirm the request on the device showing the invitation. Check each batch before accepting. Disconnect to change partners. If the network changes, refresh the code. Guest isolation or firewalls can block local connections.
-
-Batches below 4 MiB use one TCP connection. Matching builds adapt larger transfers across 1, 2, 3, 4, 6 or 8 streams. See [how tuning works](docs/V2-UPGRADE.md#adaptive-transfers). Updated peers automatically compare available shared network paths when there is more than one. See [physical device results and limits](docs/DIRECT-DEVICE-TEST.md). Choose **Cancel transfer** to withdraw a pending request or stop the current batch. Both updated apps stay paired and the sender can retry. **Disconnect** ends the session. With an older peer, the app labels the action **Stop and disconnect**.
-
-After pairing, choose files or send text as a note. Received files go to Downloads/ZestDeck (app-specific storage on Android 8–9). Check [benchmarks and limits](docs/SHARING.md).
+See the [usage guide](docs/USAGE.md) for Wi-Fi Direct, permissions, folder limits, and troubleshooting. Read the [device tests](docs/DIRECT-DEVICE-TEST.md) and [adaptive transfer design](docs/V2-UPGRADE.md#adaptive-transfers) for performance details.
 
 ## Build
 
-Use stable Rust with Cargo. From the project root on Windows, run
+Clone the repository and run the commands below from its root. Use stable Rust and PowerShell 7 on Windows.
 
 ```powershell
+git clone https://github.com/zeelvaghasiya89-1/Zestdeck.git
+cd Zestdeck
 cargo test --workspace --locked
-cargo build --release --locked -p zest-gui -p zest-cli
+```
+
+### Windows
+
+Install your Rust toolchain’s native build tools, including the Windows SDK resource compiler for MSVC or `windres` for MinGW.
+
+```powershell
+cargo build --release --locked -p zest-gui
 ./target/release/ZestDeck.exe
 ```
 
-For a per-user GUI installation, run ./Package-Windows.ps1 in PowerShell 7, then ./Install-ZestDeck.ps1. Only dist/v2/ZestDeck.exe with its matching checksum will install. The experimental CLI is built separately. The CLI also supports discover, drop and send-link.
+For a per-user installation, run `./Package-Windows.ps1` followed by `./Install-ZestDeck.ps1`. The installer checks the executable against its packaged checksum.
 
-Android requires an ARM64 device, the Android SDK with build-tools 36.0.0 and platform android-37.0, an Android NDK and a JDK supporting Java 11. Set ANDROID_HOME, ANDROID_NDK_HOME and JAVA_HOME as needed.
+### Android
+
+Use an ARM64 Android device, a JDK with Java 11 support, and the [SDK and NDK versions used by CI](apps/zest-android/sdk-packages.txt). Set `ANDROID_HOME`, `ANDROID_NDK_HOME`, and `JAVA_HOME` to your local installations.
 
 ```powershell
 rustup target add aarch64-linux-android
 ./apps/zest-android/build-apk.ps1
 ```
 
-Find the debug-signed APK in dist/v2. Keep the local signing key private. Production signing is separate.
+The debug APK is written to `dist/v2/ZestDeck.apk`. Keep signing keys private. See [signing and publishing](docs/SIGNING_AND_PUBLISHING.md) for release builds.
 
-## Implementation
+## Inside the project
 
-The Windows UI uses Rust and egui. Android uses Java for the activity, system file picker, network service discovery and camera. Both share the Rust [Nearby engine](crates/zest-direct). The older desktop and web front ends are separate experiments. See the [pairing guide and performance measurements](docs/SHARING.md), [platform matrix](docs/PLATFORM.md) and [reference study](docs/ZAPYA-STUDY.md).
+| Component | Responsibility |
+| --- | --- |
+| [Shared engine](crates/zest-direct) | Rust pairing, sessions, encryption, and transfer tuning |
+| [Windows app](apps/zest-gui) | Rust and egui desktop interface, file selection, and folder packaging |
+| [Android app](apps/zest-android) | Java interface, file picker, camera, and network discovery backed by Rust |
 
-The Android scanner uses [ZXing Core 3.5.3](https://github.com/zxing/zxing/tree/zxing-3.5.3/core), copyright ZXing authors, under [Apache-2.0](LICENSE-APACHE). The build downloads the checksum-verified JAR from Maven Central.
+The experimental CLI and older web tools use separate protocols. For compatibility details, see the [platform matrix](docs/PLATFORM.md).
 
-Dual licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
+## Contributing
+
+[Report a bug](https://github.com/zeelvaghasiya89-1/Zestdeck/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md) before opening a pull request. Include both devices, their app versions, and the network type when reporting a transfer issue. Keep pairing codes and personal files out of reports.
+
+For vulnerabilities, follow the [security reporting instructions](SECURITY.md).
+
+## License
+
+Choose either the [MIT License](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE). See [third-party notices](NOTICE.md) for Poppins, ZXing, and other dependencies.
