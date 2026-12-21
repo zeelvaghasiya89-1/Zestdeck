@@ -1,6 +1,6 @@
 use crate::error::CryptoError;
 use ed25519_dalek::{SigningKey, VerifyingKey};
-use rand::rngs::OsRng;
+use rand::{rngs::OsRng, RngCore};
 use rcgen::{CertificateParams, KeyPair, PKCS_ED25519};
 use zest_protocol::{NodeId, OsType};
 
@@ -26,8 +26,9 @@ pub struct NodeIdentity {
 impl NodeIdentity {
     /// Generate a fresh Ed25519 identity and matching self-signed certificate.
     pub fn generate(os_type: OsType) -> Result<Self, CryptoError> {
-        let signing_key = SigningKey::generate(&mut OsRng);
-        Self::from_secret_bytes(signing_key.to_bytes(), os_type)
+        let mut seed = [0u8; 32];
+        OsRng.fill_bytes(&mut seed);
+        Self::from_secret_bytes(seed, os_type)
     }
 
     /// Reconstruct an identity from its 32-byte Ed25519 seed.
