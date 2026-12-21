@@ -90,6 +90,11 @@ The debug APK is written to `dist/v2/ZestDeck.apk`. Keep signing keys private. S
 
 The experimental CLI and older web tools use separate protocols. For compatibility details, see the [platform matrix](docs/PLATFORM.md).
 
+## Team
+
+- [@zeelvaghasiya89-1](https://github.com/zeelvaghasiya89-1) · Repository owner
+- [@tejassheliya7-beep](https://github.com/tejassheliya7-beep) · Collaborator
+
 ## Contributing
 
 [Report a bug](https://github.com/zeelvaghasiya89-1/Zestdeck/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md) before opening a pull request. Include both devices, their app versions, and the network type when reporting a transfer issue. Keep pairing codes and personal files out of reports.
