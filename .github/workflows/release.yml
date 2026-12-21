@@ -1,0 +1,46 @@
+name: Beta candidates
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: |
+          cargo test --workspace --locked
+          if ($LASTEXITCODE) { throw "Tests failed" }
+          ./Test-Installer.ps1
+          ./Package-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-unsigned-test
+          path: dist/ZestDeck-*-Windows-*.zip*
+          if-no-files-found: error
+  android:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager --package_file=apps/zest-android/sdk-packages.txt
+      - shell: pwsh
+        run: |
+          $env:ANDROID_NDK_HOME = Join-Path $env:ANDROID_HOME "ndk/27.2.12479018"
+          ./Package-Android.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-test-only
+          path: dist/ZestDeck-*-Android-debug-test-only.zip*
+          if-no-files-found: error

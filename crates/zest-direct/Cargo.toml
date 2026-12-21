@@ -1,0 +1,33 @@
+[package]
+name = "zest-direct"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+autobins = false
+[lib]
+crate-type = ["rlib", "cdylib"]
+[target.'cfg(target_os = "android")'.dependencies]
+blake3 = { version = "1", features = ["pure"] }
+qrcode.workspace = true
+jni = "0.21"
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+[target.'cfg(not(target_os = "android"))'.dependencies]
+ring = "0.17"
+blake3.workspace = true
+[dependencies]
+if-addrs = "0.13"
+socket2 = "0.6"
+aes-gcm = "0.10"
+zest-crypto = { path = "../zest-crypto", default-features = false }
+
+lz4_flex.workspace = true
+getrandom = "0.2"
+
+
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

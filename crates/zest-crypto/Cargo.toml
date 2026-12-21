@@ -1,0 +1,23 @@
+[package]
+name = "zest-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default=["identity"]
+identity=["dep:rcgen","dep:rustls","dep:zest-protocol","dep:ed25519-dalek"]
+[dependencies]
+blake3.workspace = true
+ed25519-dalek={workspace=true,optional=true}
+hex.workspace = true
+rand.workspace = true
+rcgen={workspace=true,optional=true}
+rustls={workspace=true,optional=true}
+sha2.workspace = true
+spake2.workspace = true
+thiserror.workspace = true
+zest-protocol={workspace=true,optional=true}

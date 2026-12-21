@@ -1,0 +1,25 @@
+1 ICON "app.ico"
+1 VERSIONINFO
+FILEVERSION @NUMBERS@
+PRODUCTVERSION @NUMBERS@
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "CompanyName", "ZestDeck Contributors\0"
+   VALUE "FileDescription", "ZestDeck\0"
+   VALUE "FileVersion", "@VERSION@\0"
+   VALUE "InternalName", "ZestDeck\0"
+   VALUE "OriginalFilename", "ZestDeck.exe\0"
+   VALUE "ProductName", "ZestDeck\0"
+   VALUE "ProductVersion", "@VERSION@\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

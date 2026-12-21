@@ -1,0 +1,25 @@
+[package]
+name = "zest-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "zest"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+indicatif.workspace = true
+rustls.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zest-crypto.workspace = true
+zest-discovery.workspace = true
+zest-protocol.workspace = true
+zest-transfer.workspace = true

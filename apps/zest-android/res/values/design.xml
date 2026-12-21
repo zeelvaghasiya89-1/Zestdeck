@@ -1,0 +1,11 @@
+<resources>
+    <style name="ZestTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#3157D5</item>
+        <item name="android:windowBackground">#F5F7FB</item>
+        <item name="android:alertDialogTheme">@style/ZestDialog</item>
+    </style>
+    <style name="ZestDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#3157D5</item>
+        <item name="android:fontFamily">@font/pop_regular</item>
+    </style>
+</resources>

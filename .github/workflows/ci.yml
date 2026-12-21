@@ -1,0 +1,50 @@
+name: ZestDeck CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./Test-Installer.ps1
+      - name: Run workspace tests
+        run: cargo test --workspace --locked
+      - name: Build release binaries
+        run: cargo build --workspace --release --locked
+
+  android:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager --package_file=apps/zest-android/sdk-packages.txt
+      - shell: pwsh
+        run: |
+          $env:ANDROID_NDK_HOME = Join-Path $env:ANDROID_HOME "ndk/27.2.12479018"
+          ./apps/zest-android/build-apk.ps1

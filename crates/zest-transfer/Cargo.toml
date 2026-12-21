@@ -1,0 +1,28 @@
+[package]
+name = "zest-transfer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+lz4_flex.workspace = true
+qrcode.workspace = true
+rustls.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zest-crypto.workspace = true
+zest-protocol.workspace = true
+zest-storage.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["stream"] }

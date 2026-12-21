@@ -1,0 +1,9 @@
+ZestDeck 0.5.0 Beta for Windows x64
+
+Use trusted networks and non-sensitive test files. Check the package SHA-256 against the value supplied by the publisher through a trusted channel. A matching bundled checksum alone cannot establish who supplied it. Keep Windows protections on.
+
+Extract the whole ZIP first. Open dist\v2\ZestDeck.exe for portable use. For Start and Desktop shortcuts run .\Install-ZestDeck.ps1 in PowerShell from this folder. Finish transfers and exit ZestDeck before updating. Use the same steps with the next package. An upgrade preserves the previous executable as ZestDeck.exe.previous. To roll back, close ZestDeck and copy the saved version over the installed EXE.
+
+Use the same Wi-Fi or hotspot. Scan the QR with Android or enter the other device's code, then confirm the device and each transfer. Keep both apps open. Find received files in Downloads\ZestDeck. Wait for Verified before removing originals.
+
+Run .\Uninstall-ZestDeck.ps1 to remove the installed GUI and shortcuts. Downloads, backups, local history and settings remain. See PRIVACY.md.

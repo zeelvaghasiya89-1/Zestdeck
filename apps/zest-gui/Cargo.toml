@@ -1,0 +1,31 @@
+[package]
+name = "zest-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ZestDeck"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace=true
+eframe.workspace = true
+qrcode.workspace = true
+rfd.workspace = true
+
+tokio.workspace = true
+zest-crypto.workspace = true
+zest-discovery.workspace = true
+zest-protocol.workspace = true
+zest-storage.workspace = true
+zest-transfer.workspace = true
+zest-direct = { path = "../../crates/zest-direct" }
+
+image = {version="0.25", default-features=false, features=["png"]}
+
+zip = {version="9.10.0", default-features=false}
+tempfile = "3"

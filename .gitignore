@@ -1,0 +1,49 @@
+# Target directories
+/target/
+**/target/
+
+# Node / Tauri
+node_modules/
+dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runtime state & temp staging
+.zestdeck/
+*.part
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+/apps/zest-android/build/
+*.keystore
+*.jks
+/zd-test-*/
+
+# Private configuration, signing material and interrupted transfers
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+*.zestpart
+*.log
+transfer-tuning.json
+local.properties
+.gradle/
+*.apk
+*.idsig
+# Local planning, test screenshots and migration reports
+/migration_telemetry.json
+/Cross-Platform Local File Transfer Software*
+/ZestDeck Atomic Implementation Plan.md
+/ZestDeck Brand Identity Guide.md
+/docs/media/
+/docs/migration_infographic.html
