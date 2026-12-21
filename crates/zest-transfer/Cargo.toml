@@ -25,4 +25,4 @@ uuid.workspace = true
 zest-crypto.workspace = true
 zest-protocol.workspace = true
 zest-storage.workspace = true
-reqwest = { version = "0.12", default-features = false, features = ["stream"] }
+reqwest = { version = "0.13", default-features = false, features = ["stream"] }
