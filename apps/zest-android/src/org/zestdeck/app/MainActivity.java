@@ -393,7 +393,7 @@ public class MainActivity extends Activity {
     private String lastProfile="";
     private void showSpeed(){
         add(bodyFrame,txt("Transfer speed",25,colText,true),16);
-        add(bodyFrame,txt("ZestDeck 0.5.0 Beta · Use trusted networks",13,colMuted,false),4);
+        add(bodyFrame,txt("ZestDeck 0.5.0 Beta 2 · Use trusted networks",13,colMuted,false),4);
         if(!lastProfile.isEmpty()){LinearLayout report=card(NAVY);add(report,txt("Last transfer",15,MINT,true),0);add(report,txt(lastProfile,14,Color.WHITE,false),8);add(bodyFrame,report,12);}
         if(directLink.active())add(bodyFrame,txt(directLink.details(),15,colText,false),12);
         if(!directLink.active()&&LocalDropServer.hotspotIp()!=null)
