@@ -82,6 +82,6 @@ clap = { version = "4", features = ["derive"] }
 indicatif = "0.17"
 
 # Native GUI
-eframe = "0.31"
+eframe = "0.33.3"
 rfd = "0.15"
 

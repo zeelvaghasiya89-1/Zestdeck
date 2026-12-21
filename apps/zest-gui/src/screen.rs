@@ -653,7 +653,7 @@ impl eframe::App for ZestDeckApp {
         }
         egui::SidePanel::left("navigation")
             .resizable(false)
-            .exact_width(if ctx.screen_rect().width() < 985. {
+            .exact_width(if ctx.content_rect().width() < 985. {
                 80.
             } else {
                 200.
