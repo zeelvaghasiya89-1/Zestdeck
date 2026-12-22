@@ -21,6 +21,16 @@ Pair once, then send in either direction. No account, subscription, or cloud rel
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9N83KGPXH4S2"><img src="artwork/microsoft-store.svg" width="161" height="44" alt="Get ZestDeck from the Microsoft Store"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zeelvaghasiya89-1/Zestdeck/releases/download/v0.5.0-beta.2/ZestDeck-0.5.0-beta.2-Android-arm64.apk">Android ARM64 APK</a> ·
+  <a href="https://github.com/zeelvaghasiya89-1/Zestdeck/releases/download/v0.5.0-beta.2/ZestDeck-0.5.0-beta.2-Windows-x64-unsigned.exe">Portable Windows x64 EXE (unsigned)</a> ·
+  <a href="https://github.com/zeelvaghasiya89-1/Zestdeck/releases/tag/v0.5.0-beta.2">Release notes and checksums</a>
+</p>
+
 ![ZestDeck on Windows showing the drop area, QR pairing and four-digit code](artwork/windows-share.png)
 
 > [!IMPORTANT]
